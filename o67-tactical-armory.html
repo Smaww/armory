@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>O67 TACTICAL ARMORY - Military Edition</title>
+</head>
+<body>
+    <div id="o67-root"></div>
+
+    <script>
+        /* ==================== INJECT FAVICON ==================== */
+        var favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.href = 'https://cdn-icons-png.flaticon.com/512/686/686589.png';
+        document.head.appendChild(favicon);
+
+        /* ==================== INJECT GOOGLE FONTS ==================== */
+        var fontLink = document.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap';
+        document.head.appendChild(fontLink);
+
+        /* ==================== PRODUCTS DATA ==================== */
+        var PRODUCTS = [
+            {
+                id: 'pubg',
+                title: 'PUBG MOBILE',
+                tier: 'legendary',
+                price: '329.22',
+                power: 85,
+                cta: 'اشحن الآن واسحق المنافسين',
+                features: ['تسليم فوري خلال دقائق', 'ضاعف قوتك في الساحة', 'ضمان أمان 100%'],
+                image: 'pupj.jpg',
+                link: 'https://ocean67.com/ZYNYqZx',
+                productId: 1267520336
+            },
+            {
+                id: 'freefire',
+                title: 'FREE FIRE',
+                tier: 'diamond',
+                price: '73.10',
+                power: 78,
+                cta: 'اشحن واستعد للانتصار',
+                features: ['شحن سريع وآمن', 'تميز عن الجميع', 'دعم فني على مدار الساعة'],
+                image: 'freefire.jpg',
+                link: 'https://ocean67.com/dPZxGwy',
+                productId: 1267520336
+            },
+            {
+                id: 'fortnite',
+                title: 'FORTNITE',
+                tier: 'epic',
+                price: '346.98 ',
+                power: 92,
+                cta: 'سيطر على الساحة الآن',
+                features: ['أفضل العروض الحصرية', 'قوة خارقة للنخبة', 'موثوق من الآلاف'],
+                image: 'fortnight.jpg',
+                link: 'https://ocean67.com/gZBeERK',
+                productId: 1267520336
+            },
+            {
+                id: 'mobilelegends',
+                title: 'MOBILE LEGENDS',
+                tier: 'mythic',
+                price: '286.87',
+                power: 72,
+                cta: 'جهز فريقك للمعركة',
+                features: ['شحن فوري ومضمون', 'عتاد الأبطال الحقيقيين', 'أسعار لا تقاوم'],
+                image: 'mobile.jpg',
+                link: 'https://ocean67.com/onEWAll',
+                productId: 1267520336
+            },
+            {
+                id: 'arenabreakout',
+                title: 'ARENA BREAKOUT',
+                tier: 'rare',
+                price: '173.55 ',
+                power: 68,
+                cta: 'اقتحم الساحة بقوة',
+                features: ['تسليم سريع ومباشر', 'ميزة تنافسية قوية', 'ضمان الاسترجاع'],
+                image: 'arena.jpg',
+                link: 'https://ocean67.com/dPNBqDa',
+                productId: 1267520336
+            }
+        ];
+
+        /* ==================== CSS INJECTION ==================== */
+        var CSS = '';
+        
+        CSS += '* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Cairo", "Tajawal", sans-serif !important; }';
+        CSS += 'body { background: #0a0a0a; color: #fff; overflow-x: hidden; position: relative; min-height: 100vh; }';
+        CSS += 'body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 50%, #0a0a0a 100%), url("eldenring-review-blogroll-1645576973659.jpg") center/cover fixed no-repeat; z-index: -1; }';
+        
+        CSS += '.hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 60px 20px; position: relative; }';
+        CSS += '.hero-container { max-width: 900px; width: 100%; display: flex; align-items: center; justify-content: center; }';
+        CSS += '.hero-content { text-align: center; }';
+        CSS += '.hero-badge { display: inline-block; background: rgba(255, 215, 0, 0.15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 2px solid rgba(255, 215, 0, 0.6); padding: 12px 28px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; color: #FFD700; margin-bottom: 24px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); border-radius: 6px; }';
+        CSS += '.hero-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.1; color: #fff; margin-bottom: 20px; text-shadow: 0 0 50px rgba(255, 215, 0, 0.6), 0 4px 20px rgba(0, 0, 0, 1); }';
+        CSS += '.hero-subtitle { font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 700; color: #b0b0b0; margin-bottom: 40px; line-height: 1.6; text-shadow: 0 2px 10px rgba(0, 0, 0, 1); }';
+        CSS += '.hero-btn { padding: 18px 50px; background: linear-gradient(135deg, #FFD700, #FFA500); color: #0a0a0a; font-size: 1.3rem; font-weight: 900; border: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); border-radius: 8px; }';
+        CSS += '.hero-btn:hover { box-shadow: 0 0 60px rgba(255, 215, 0, 0.9); transform: translateY(-3px); }';
+        
+        CSS += '.gallery { padding: 80px 20px 120px; max-width: 1600px; margin: 0 auto; }';
+        CSS += '.gallery-header { text-align: center; margin-bottom: 70px; }';
+        CSS += '.gallery-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: #FFD700; text-shadow: 0 0 30px rgba(255,215,0,0.6); margin-bottom: 12px; }';
+        CSS += '.gallery-subtitle { font-size: 1.1rem; color: #999; font-weight: 700; }';
+        
+        CSS += '.cards-grid { display: grid; grid-template-columns: 1fr; gap: 35px; padding: 20px; max-width: 1600px; margin: 0 auto; }';
+        CSS += '@media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }';
+        CSS += '@media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }';
+        CSS += '@media (min-width: 1400px) { .cards-grid { grid-template-columns: repeat(5, 1fr); gap: 28px; } }';
+        CSS += '@media (max-width: 480px) { .flip-card-wrapper { height: 480px; } .card-back { padding: 18px 16px; } .back-title { font-size: 1.1rem; } .feature-text { font-size: 0.78rem; } .power-value { font-size: 2rem; } .price-value { font-size: 1.6rem; } .cta-button { padding: 13px; font-size: 1rem; } }';
+        
+        CSS += '.flip-card-wrapper { perspective: 1200px; height: 500px; cursor: pointer; position: relative; }';
+        CSS += '.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }';
+        CSS += '.flip-card-wrapper:hover .flip-card-inner, .flip-card-wrapper.is-flipped .flip-card-inner { transform: rotateY(180deg); }';
+        
+        CSS += '.card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; overflow: hidden; top: 0; left: 0; }';
+        
+        CSS += '.card-front { position: relative; background: #000; border: 2px solid; box-shadow: 0 8px 32px rgba(0,0,0,0.5); overflow: hidden; }';
+        CSS += '.card-front[data-tier="legendary"] { border-color: rgba(255,215,0,0.4); box-shadow: 0 8px 32px rgba(255,215,0,0.2); }';
+        CSS += '.card-front[data-tier="diamond"] { border-color: rgba(0,243,255,0.4); box-shadow: 0 8px 32px rgba(0,243,255,0.2); }';
+        CSS += '.card-front[data-tier="epic"] { border-color: rgba(188,19,254,0.4); box-shadow: 0 8px 32px rgba(188,19,254,0.2); }';
+        CSS += '.card-front[data-tier="mythic"] { border-color: rgba(255,69,0,0.4); box-shadow: 0 8px 32px rgba(255,69,0,0.2); }';
+        CSS += '.card-front[data-tier="rare"] { border-color: rgba(0,255,0,0.4); box-shadow: 0 8px 32px rgba(0,255,0,0.2); }';
+        
+        CSS += '.front-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }';
+        
+        CSS += '.card-back { background: linear-gradient(145deg, rgba(10,10,15,0.98), rgba(5,5,10,0.98)); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 2px solid; box-shadow: 0 8px 32px rgba(0,0,0,0.5); transform: rotateY(180deg); padding: 22px 18px 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }';
+        CSS += '.card-back[data-tier="legendary"] { border-color: #FFD700; box-shadow: 0 8px 32px rgba(255,215,0,0.3); }';
+        CSS += '.card-back[data-tier="diamond"] { border-color: #00F3FF; box-shadow: 0 8px 32px rgba(0,243,255,0.3); }';
+        CSS += '.card-back[data-tier="epic"] { border-color: #BC13FE; box-shadow: 0 8px 32px rgba(188,19,254,0.3); }';
+        CSS += '.card-back[data-tier="mythic"] { border-color: #FF4500; box-shadow: 0 8px 32px rgba(255,69,0,0.3); }';
+        CSS += '.card-back[data-tier="rare"] { border-color: #0f0; box-shadow: 0 8px 32px rgba(0,255,0,0.3); }';
+        
+        CSS += '.back-header { text-align: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }';
+        CSS += '.back-title { font-size: 1.2rem; font-weight: 900; color: #fff; margin-bottom: 3px; letter-spacing: 0.3px; }';
+        CSS += '.back-subtitle { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 700; }';
+        
+        CSS += '.features-list { width: 100%; margin-bottom: 12px; flex-shrink: 0; }';
+        CSS += '.feature-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }';
+        CSS += '.feature-item:first-child { padding-top: 0; }';
+        CSS += '.feature-item:last-child { border-bottom: none; padding-bottom: 0; }';
+        CSS += '.feature-icon { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; }';
+        CSS += '.feature-text { flex: 1; font-size: 0.82rem; color: rgba(255,255,255,0.9); line-height: 1.3; }';
+        
+        CSS += '[data-tier="legendary"] .feature-icon { background: rgba(255,215,0,0.25); color: #FFD700; border: 1px solid rgba(255,215,0,0.3); }';
+        CSS += '[data-tier="diamond"] .feature-icon { background: rgba(0,243,255,0.25); color: #00F3FF; border: 1px solid rgba(0,243,255,0.3); }';
+        CSS += '[data-tier="epic"] .feature-icon { background: rgba(188,19,254,0.25); color: #BC13FE; border: 1px solid rgba(188,19,254,0.3); }';
+        CSS += '[data-tier="mythic"] .feature-icon { background: rgba(255,69,0,0.25); color: #FF4500; border: 1px solid rgba(255,69,0,0.3); }';
+        CSS += '[data-tier="rare"] .feature-icon { background: rgba(0,255,0,0.25); color: #0f0; border: 1px solid rgba(0,255,0,0.3); }';
+        
+        CSS += '.power-rating { width: 100%; text-align: center; padding: 12px 0; background: rgba(0,0,0,0.4); border-radius: 10px; margin-bottom: 12px; flex-shrink: 0; }';
+        CSS += '.power-label { font-size: 0.65rem; color: rgba(255,255,255,0.5); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }';
+        CSS += '.power-value { font-size: 2.2rem; font-weight: 900; line-height: 1; }';
+        CSS += '[data-tier="legendary"] .power-value { color: #FFD700; text-shadow: 0 0 20px rgba(255,215,0,0.6); }';
+        CSS += '[data-tier="diamond"] .power-value { color: #00F3FF; text-shadow: 0 0 20px rgba(0,243,255,0.6); }';
+        CSS += '[data-tier="epic"] .power-value { color: #BC13FE; text-shadow: 0 0 20px rgba(188,19,254,0.6); }';
+        CSS += '[data-tier="mythic"] .power-value { color: #FF4500; text-shadow: 0 0 20px rgba(255,69,0,0.6); }';
+        CSS += '[data-tier="rare"] .power-value { color: #0f0; text-shadow: 0 0 20px rgba(0,255,0,0.6); }';
+        
+        CSS += '.back-footer { width: 100%; flex-shrink: 0; }';
+        CSS += '.price-section { width: 100%; text-align: center; margin-bottom: 12px; }';
+        CSS += '.price-value { font-size: 1.8rem; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); line-height: 1.1; }';
+        CSS += '.price-currency { font-size: 0.9rem; color: rgba(255,255,255,0.6); font-weight: 700; margin-right: 4px; }';
+        
+        CSS += '.cta-button { width: 100%; padding: 14px; border: none; font-size: 1.05rem; font-weight: 900; border-radius: 10px; cursor: pointer; transition: all 0.3s; position: relative; z-index: 10; display: block; }';
+        CSS += '[data-tier="legendary"] .cta-button { background: linear-gradient(135deg, #FFD700, #FFA500); color: #0a0a0a; box-shadow: 0 4px 20px rgba(255,215,0,0.5); }';
+        CSS += '[data-tier="diamond"] .cta-button { background: linear-gradient(135deg, #00F3FF, #0099cc); color: #0a0a0a; box-shadow: 0 4px 20px rgba(0,243,255,0.5); }';
+        CSS += '[data-tier="epic"] .cta-button { background: linear-gradient(135deg, #BC13FE, #8B00CC); color: #fff; box-shadow: 0 4px 20px rgba(188,19,254,0.5); }';
+        CSS += '[data-tier="mythic"] .cta-button { background: linear-gradient(135deg, #FF4500, #CC3700); color: #fff; box-shadow: 0 4px 20px rgba(255,69,0,0.5); }';
+        CSS += '[data-tier="rare"] .cta-button { background: linear-gradient(135deg, #0f0, #0a0); color: #0a0a0a; box-shadow: 0 4px 20px rgba(0,255,0,0.5); }';
+        CSS += '.cta-button:hover { transform: translateY(-2px); box-shadow: 0 6px 30px currentColor; }';
+        CSS += '.cta-button:active { transform: translateY(0); }';
+        CSS += '.cta-button.loading { pointer-events: none; animation: ctaPulse 1.5s infinite; }';
+        CSS += '@keyframes ctaPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }';
+        CSS += '.cta-button.success { background: linear-gradient(135deg, #00ff00, #00aa00); color: #000; }';
+        
+        CSS += '.footer { padding: 70px 20px 40px; text-align: center; background: rgba(10,10,10,0.98); border-top: 2px solid #FFD700; }';
+        CSS += '.footer-logo { font-size: 2rem; font-weight: 900; color: #FFD700; margin-bottom: 18px; text-shadow: 0 0 25px rgba(255,215,0,0.7); }';
+        CSS += '.footer-text { font-size: 1rem; color: #666; line-height: 1.9; font-weight: 700; }';
+
+        var styleTag = document.createElement('style');
+        styleTag.textContent = CSS;
+        document.head.appendChild(styleTag);
+
+        /* ==================== BUILD HTML ==================== */
+        var HTML = '';
+        
+        HTML += '<section class="hero">';
+        HTML += '  <div class="hero-container">';
+        HTML += '    <div class="hero-content">';
+        HTML += '      <div class="hero-badge">O67 TACTICAL ARMORY</div>';
+        HTML += '      <h1 class="hero-title">إشحن عتادك.. وسيطر</h1>';
+        HTML += '      <p class="hero-subtitle">اختر من معرضنا التكتيكي واحصل على التجهيزات الفورية</p>';
+        HTML += '      <button class="hero-btn" onclick="scrollToGallery()">استكشف المعرض</button>';
+        HTML += '    </div>';
+        HTML += '  </div>';
+        HTML += '</section>';
+        
+        HTML += '<section class="gallery">';
+        HTML += '  <div class="gallery-header">';
+        HTML += '    <h2 class="gallery-title">معرض القوة التكتيكية</h2>';
+        HTML += '    <p class="gallery-subtitle">اختر لعبتك واكتشف قوة العتاد الحقيقية</p>';
+        HTML += '  </div>';
+        HTML += '  <div class="cards-grid">';
+        
+        for (var i = 0; i < PRODUCTS.length; i++) {
+            var product = PRODUCTS[i];
+            HTML += '<div class="flip-card-wrapper" data-index="' + i + '">';
+            HTML += '  <div class="flip-card-inner">';
+            
+            HTML += '    <div class="card-face card-front" data-tier="' + product.tier + '">';
+            HTML += '      <img src="' + product.image + '" alt="' + product.title + '" class="front-image">';
+            HTML += '    </div>';
+            
+            HTML += '    <div class="card-face card-back" data-tier="' + product.tier + '">';
+            HTML += '      <div class="back-header">';
+            HTML += '        <h3 class="back-title">' + product.title + '</h3>';
+            HTML += '        <p class="back-subtitle">مميزات العتاد الاحترافي</p>';
+            HTML += '      </div>';
+            HTML += '      <div class="features-list">';
+            for (var j = 0; j < product.features.length; j++) {
+                HTML += '        <div class="feature-item">';
+                HTML += '          <div class="feature-icon">' + (j + 1) + '</div>';
+                HTML += '          <div class="feature-text">' + product.features[j] + '</div>';
+                HTML += '        </div>';
+            }
+            HTML += '      </div>';
+            HTML += '      <div class="power-rating">';
+            HTML += '        <div class="power-label">تقييم القوة</div>';
+            HTML += '        <div class="power-value">' + product.power + '<span style="font-size: 1.3rem; opacity: 0.8;">%</span></div>';
+            HTML += '      </div>';
+            HTML += '      <div class="back-footer">';
+            HTML += '        <div class="price-section">';
+            HTML += '          <div class="price-value"><span class="price-currency">ريال</span>' + product.price + '</div>';
+            HTML += '        </div>';
+            HTML += '        <button class="cta-button" data-id="' + product.productId + '" data-name="' + product.title + '" data-link="' + product.link + '">' + product.cta + '</button>';
+            HTML += '      </div>';
+            HTML += '    </div>';
+            
+            HTML += '  </div>';
+            HTML += '</div>';
+        }
+        
+        HTML += '  </div>';
+        HTML += '</section>';
+        
+        HTML += '<footer class="footer">';
+        HTML += '  <div class="footer-logo">Ocean67 ARMORY</div>';
+        HTML += '  <p class="footer-text">منصة الشحن الاسرع </p>';
+        HTML += '  <p class="footer-text">© 2026 O67 Tactical - info@ocean67.com</p>';
+        HTML += '</footer>';
+
+        document.getElementById('o67-root').innerHTML = HTML;
+
+        /* ==================== BUY FUNCTION ==================== */
+        window.buy = function(productLink, productName, buttonElement) {
+            var btn = buttonElement;
+            
+            btn.classList.add('loading');
+            btn.textContent = 'جاري التحويل...';
+            
+            setTimeout(function() {
+                window.location.href = productLink;
+            }, 300);
+        };
+
+        /* ==================== FLIP CARD INTERACTION ==================== */
+        setTimeout(function() {
+            var flipCards = document.querySelectorAll('.flip-card-wrapper');
+            var ctaButtons = document.querySelectorAll('.cta-button');
+            
+            for (var i = 0; i < flipCards.length; i++) {
+                flipCards[i].addEventListener('click', function(e) {
+                    if (e.target.classList.contains('cta-button')) {
+                        return;
+                    }
+                    this.classList.toggle('is-flipped');
+                });
+            }
+            
+            for (var j = 0; j < ctaButtons.length; j++) {
+                ctaButtons[j].addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var productLink = this.getAttribute('data-link');
+                    var productName = this.getAttribute('data-name');
+                    window.buy(productLink, productName, this);
+                });
+            }
+        }, 500);
+
+        /* ==================== SMOOTH SCROLL ==================== */
+        window.scrollToGallery = function() {
+            var gallery = document.querySelector('.gallery');
+            if (gallery) {
+                gallery.scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+
+        /* ==================== CONSOLE BRANDING ==================== */
+        console.log('%c⚔️ Ocean67 TACTICAL ARMORY - FLIP CARD EDITION', 'color: #FFD700; font-size: 26px; font-weight: bold;');
+        console.log('%cProducts:', 'color: #FFD700;', PRODUCTS.length);
+        console.log('%cInteraction:', 'color: #FFD700;', 'Desktop: Hover | Mobile: Tap to Flip');
+        console.log('%cRedirect:', 'color: #FFD700;', 'Each card redirects to custom link');
+        console.log('%cTiers:', 'color: #FFD700;', 'Legendary 🟡 | Diamond 🔵 | Epic 🟣 | Mythic 🔴 | Rare 🟢');
+    </script>
+</body>
+</html>
